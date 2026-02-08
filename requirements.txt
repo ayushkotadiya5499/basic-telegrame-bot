@@ -2,3 +2,4 @@ python-dotenv
 langchain-openai
 langgraph
 python-telegram-bot
+langgraph-checkpoint-sqlite
