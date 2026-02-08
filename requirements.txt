@@ -1,0 +1,4 @@
+python-dotenv
+langchain-openai
+langgraph
+python-telegram-bot
