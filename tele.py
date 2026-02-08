@@ -9,6 +9,18 @@ from langgraph.graph.message import BaseMessage, add_messages
 from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
 
+import http.server
+import socketserver
+import threading
+
+def run_dummy_server():
+    handler = http.server.SimpleHTTPRequestHandler
+    with socketserver.TCPServer(("", 10000), handler) as httpd:
+        httpd.serve_forever()
+
+# બોટ શરૂ કરતા પહેલા આ સર્વર રન કરો
+threading.Thread(target=run_dummy_server, daemon=True).start()
+
 load_dotenv()
 
 # --- LangGraph Setup ---
